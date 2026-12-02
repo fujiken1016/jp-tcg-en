@@ -21,9 +21,9 @@
   --line:var(--gray-200); --line-strong:var(--gray-400);
   --accent:#0f5f6b; --accent-foreground:#ffffff; --focus:#0b57d0;
 
-  --fs-caption:0.8125rem; --fs-sm:0.9375rem; --fs-base:1.0625rem;
-  --fs-lead:1.1875rem; --fs-h3:1.3125rem; --fs-h2:1.625rem; --fs-h1:2.125rem;
-  --lh-body:1.85; --lh-tight:1.35; --lh-display:1.15; --lh-ui:1.4;
+  --fs-caption:0.8125rem; --fs-sm:0.9375rem; --fs-base:1rem;
+  --fs-lead:1.125rem; --fs-h3:1.25rem; --fs-h2:1.5rem; --fs-h1:1.875rem;
+  --lh-body:1.62; --lh-tight:1.3; --lh-display:1.2; --lh-ui:1.4;
 
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px;
   --sp-5:24px; --sp-6:32px; --sp-8:48px; --sp-10:64px;
@@ -31,7 +31,7 @@
   --r-sm:4px; --r-md:8px;
   --shadow-sm:0 1px 2px rgba(23,23,34,.06),0 1px 3px rgba(23,23,34,.10);
 
-  --font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -52,7 +52,7 @@ h1{
 }
 h2{
   font-size:var(--fs-h2); line-height:var(--lh-tight); color:var(--text-strong);
-  font-weight:700; margin:var(--sp-8) 0 var(--sp-3);
+  font-weight:700; margin:40px 0 var(--sp-3);
 }
 h3{
   font-size:var(--fs-h3); line-height:var(--lh-tight); color:var(--text-strong);
@@ -83,7 +83,7 @@ a:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radiu
   margin:0 0 var(--sp-2); letter-spacing:.02em;
 }
 .tablewrap{overflow-x:auto; margin:0 0 var(--sp-5); -webkit-overflow-scrolling:touch}
-table{border-collapse:collapse; width:100%; min-width:520px; background:var(--surface); font-size:var(--fs-sm)}
+table{border-collapse:collapse; width:100%; background:var(--surface); font-size:var(--fs-sm)}
 th,td{border:1px solid var(--line); padding:var(--sp-3); text-align:left; vertical-align:top; line-height:var(--lh-ui)}
 th{background:var(--surface-muted); color:var(--text-strong); font-weight:700}
 footer.site{
@@ -106,7 +106,42 @@ svg .s-m{font-size:14px; fill:var(--text-muted)}
 svg .s-i{font-size:14px; fill:var(--accent-foreground); font-weight:700}
 svg .s-im{font-size:14px; fill:var(--accent-foreground)}
 @media (min-width:760px){
-  h1{font-size:2.5rem}
+  h1{font-size:2.25rem}
+}
+
+/* J1179 並べ比較(K96): NerdWallet/Wizard of Odds/Wirecutter/マイベスト の寸法に寄せる */
+.brand a{color:inherit; text-decoration:none; display:flex; align-items:center; min-height:48px}
+.lead{line-height:1.55}
+details.toc{padding:0}
+details.toc summary{
+  display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 var(--sp-4);
+  font-size:var(--fs-sm); font-weight:700; color:var(--text-strong); cursor:pointer; list-style:none;
+}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary::after{content:"+"; font-size:1.25rem; line-height:1; color:var(--accent)}
+details.toc[open] summary::after{content:"\2212"}
+details.toc[open] summary{border-bottom:1px solid var(--line)}
+details.toc ol{margin:0; padding:var(--sp-2) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 1.35em)}
+details.toc li{margin:0; line-height:1.4}
+details.toc a{display:flex; align-items:center; min-height:48px; padding:var(--sp-2) 0; text-decoration:none}
+details.toc a:hover{text-decoration:underline}
+table{min-width:0}
+th,td{overflow-wrap:break-word}
+footer.site p{line-height:1.6}
+@media (max-width:560px){
+  .tablewrap{overflow:visible}
+  table.t-cards,table.t-cards tbody{display:block; min-width:0}
+  table.t-cards thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  table.t-cards tr{display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--sp-3) var(--sp-4); margin:0 0 var(--sp-3)}
+  table.t-cards td{display:block; border:0; padding:var(--sp-2) 0 0; line-height:1.5}
+  table.t-cards td.s{display:flex; align-items:baseline; gap:var(--sp-2)}
+  table.t-cards td.s:not(:first-child)::before{margin:0; display:inline}
+  table.t-cards td.s:not(:first-child)::before{content:attr(data-label) ":"}
+  table.t-cards td:first-child{padding-top:0; font-weight:700; color:var(--text-strong); font-size:var(--fs-base)}
+  table.t-cards td+td::before{
+    content:attr(data-label); display:block; font-size:var(--fs-caption); font-weight:700;
+    color:var(--text-muted); letter-spacing:.02em; margin-bottom:2px;
+  }
 }
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
@@ -116,7 +151,7 @@ svg .s-im{font-size:14px; fill:var(--accent-foreground)}
 <body>
 
 <header class="site">
-  <div class="wrap"><div class="brand">JP TCG Insider</div></div>
+  <div class="wrap"><div class="brand"><a href="./">JP TCG Insider</a></div></div>
 </header>
 
 <main class="wrap">
@@ -127,20 +162,7 @@ svg .s-im{font-size:14px; fill:var(--accent-foreground)}
 
 <p class="lead">English coverage of the Japanese card market tends to collapse into two words: <em>Amazon</em> and <em>scalpers</em>. Neither is where most of the interesting product goes. Over three months my own ledger records purchases through <strong>eight distinct channels</strong>, and the differences between them are not about price &mdash; they are about <strong>what each channel makes you prove before it will sell to you</strong>, and <strong>how long it keeps your money</strong>. Those two things, not the sticker price, are what actually decide whether a buyer outside Japan can participate.</p>
 
-<div class="toc">
-  <p>On this page</p>
-  <ol>
-    <li><a href="#map">The map: four tiers, eight channels</a></li>
-    <li><a href="#gate">What each channel makes you prove</a></li>
-    <li><a href="#invitation">The Amazon channel nobody documents</a></li>
-    <li><a href="#clocks">The clocks run at wildly different speeds</a></li>
-    <li><a href="#shelf">The physical shelf still works</a></li>
-    <li><a href="#premium">A markup at a mainstream chain is not a scalper</a></li>
-    <li><a href="#outside">What this means if you are outside Japan</a></li>
-    <li><a href="#takeaway">The one thing to take away</a></li>
-    <li><a href="#limits">What this page does not prove</a></li>
-  </ol>
-</div>
+<details class="toc"><summary>On this page (9)</summary><ol><li><a href="#map">The map: four tiers, eight channels</a></li><li><a href="#gate">What each channel makes you prove</a></li><li><a href="#invitation">The Amazon channel nobody documents</a></li><li><a href="#clocks">The clocks run at wildly different speeds</a></li><li><a href="#shelf">The physical shelf still works</a></li><li><a href="#premium">A markup at a mainstream chain is not a scalper</a></li><li><a href="#outside">What this means if you are outside Japan</a></li><li><a href="#takeaway">The one thing to take away</a></li><li><a href="#limits">What this page does not prove</a></li></ol></details>
 
 <h2 id="map">1. The map: four tiers, eight channels</h2>
 
@@ -180,19 +202,19 @@ svg .s-im{font-size:14px; fill:var(--accent-foreground)}
 <p>This is the table I wish someone had written for me. It does <em>not</em> claim what each retailer will or will not ship abroad &mdash; those policies change and I have not audited them. It records something I can actually vouch for: <strong>what I personally had to satisfy in order to complete an order</strong> in 2026.</p>
 
 <div class="tablewrap">
-<table>
+<table class="t-cards">
 <thead>
 <tr><th>Channel</th><th>Tier</th><th>What it took to complete an order</th></tr>
 </thead>
 <tbody>
-<tr><td>Pok&eacute;mon Center Online</td><td>1</td><td>Account, plus an <strong>identity-verified membership tier</strong>. Both of my wins there came through that verified allocation, not the open pool.</td></tr>
-<tr><td>Premium Bandai</td><td>1</td><td>Membership account and a lottery entry. It is also one of the stores that never tells you when you have lost. Bandai runs storefronts outside Japan too, but every lottery item in my ledger was on the Japanese site.</td></tr>
-<tr><td>Konami Style</td><td>1</td><td>Account, a Japanese delivery address, and patience &mdash; see section 4.</td></tr>
-<tr><td>Takara Tomy Mall</td><td>1</td><td>Account and a Japanese delivery address. Ordinary checkout, no lottery.</td></tr>
-<tr><td>Amazon.co.jp</td><td>2</td><td>An ordinary account &mdash; except for invitation sales, which additionally require a purchase history the algorithm likes. See section 3.</td></tr>
-<tr><td>Rakuten / Rakuten Books</td><td>2</td><td>Account and a Japanese address. One order was <strong>credit card only</strong>, with no cash-on-delivery option offered.</td></tr>
-<tr><td>Specialist hobby retail</td><td>3</td><td>Usually just an account. One store in my ledger sells items <strong>only to magazine subscribers</strong>, which is a subscription gate rather than a residency one.</td></tr>
-<tr><td>The physical shelf</td><td>4</td><td>Nothing. Walk in, hit the per-person cap, pay. No account, no address, no verification.</td></tr>
+<tr><td data-label="Channel">Pok&eacute;mon Center Online</td><td class="s" data-label="Tier">1</td><td data-label="What it took to complete an order">Account, plus an <strong>identity-verified membership tier</strong>. Both of my wins there came through that verified allocation, not the open pool.</td></tr>
+<tr><td data-label="Channel">Premium Bandai</td><td class="s" data-label="Tier">1</td><td data-label="What it took to complete an order">Membership account and a lottery entry. It is also one of the stores that never tells you when you have lost. Bandai runs storefronts outside Japan too, but every lottery item in my ledger was on the Japanese site.</td></tr>
+<tr><td class="s" data-label="Channel">Konami Style</td><td class="s" data-label="Tier">1</td><td data-label="What it took to complete an order">Account, a Japanese delivery address, and patience &mdash; see section 4.</td></tr>
+<tr><td data-label="Channel">Takara Tomy Mall</td><td class="s" data-label="Tier">1</td><td data-label="What it took to complete an order">Account and a Japanese delivery address. Ordinary checkout, no lottery.</td></tr>
+<tr><td class="s" data-label="Channel">Amazon.co.jp</td><td class="s" data-label="Tier">2</td><td data-label="What it took to complete an order">An ordinary account &mdash; except for invitation sales, which additionally require a purchase history the algorithm likes. See section 3.</td></tr>
+<tr><td data-label="Channel">Rakuten / Rakuten Books</td><td class="s" data-label="Tier">2</td><td data-label="What it took to complete an order">Account and a Japanese address. One order was <strong>credit card only</strong>, with no cash-on-delivery option offered.</td></tr>
+<tr><td data-label="Channel">Specialist hobby retail</td><td class="s" data-label="Tier">3</td><td data-label="What it took to complete an order">Usually just an account. One store in my ledger sells items <strong>only to magazine subscribers</strong>, which is a subscription gate rather than a residency one.</td></tr>
+<tr><td data-label="Channel">The physical shelf</td><td class="s" data-label="Tier">4</td><td data-label="What it took to complete an order">Nothing. Walk in, hit the per-person cap, pay. No account, no address, no verification.</td></tr>
 </tbody>
 </table>
 </div>
@@ -352,15 +374,15 @@ svg .s-im{font-size:14px; fill:var(--accent-foreground)}
 <p>Putting the two axes together &mdash; what a channel makes you prove, and how long it holds your money:</p>
 
 <div class="tablewrap">
-<table>
+<table class="t-cards">
 <thead>
 <tr><th>If you want&hellip;</th><th>Realistic route</th><th>The catch</th></tr>
 </thead>
 <tbody>
-<tr><td>Allocated lottery product</td><td>Tier 1, which in practice means <a href="./#overseas">someone in Japan with a verified account</a></td><td>The four-day payment clock runs in Japan time, not yours</td></tr>
-<tr><td>List-price hot boxes</td><td>Amazon invitation sales</td><td>Cannot be sought out; it depends on an account history you do not control</td></tr>
-<tr><td>Ordinary current sets</td><td>Tier 2 and Tier 3, or the shelf if you are visiting</td><td>Mostly a shipping and payment problem, not an access problem</td></tr>
-<tr><td>Out-of-print sealed</td><td>Tier 4 and the secondhand market</td><td>Retail markup is normal and legal; the shelf price is not the list price</td></tr>
+<tr><td data-label="If you want…">Allocated lottery product</td><td data-label="Realistic route">Tier 1, which in practice means <a href="./#overseas">someone in Japan with a verified account</a></td><td data-label="The catch">The four-day payment clock runs in Japan time, not yours</td></tr>
+<tr><td data-label="If you want…">List-price hot boxes</td><td data-label="Realistic route">Amazon invitation sales</td><td data-label="The catch">Cannot be sought out; it depends on an account history you do not control</td></tr>
+<tr><td data-label="If you want…">Ordinary current sets</td><td data-label="Realistic route">Tier 2 and Tier 3, or the shelf if you are visiting</td><td data-label="The catch">Mostly a shipping and payment problem, not an access problem</td></tr>
+<tr><td data-label="If you want…">Out-of-print sealed</td><td data-label="Realistic route">Tier 4 and the secondhand market</td><td data-label="The catch">Retail markup is normal and legal; the shelf price is not the list price</td></tr>
 </tbody>
 </table>
 </div>
